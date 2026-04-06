@@ -12,7 +12,15 @@ const CAROUSEL_NEXT_SELECTOR = '.carousel-next';
 const CAROUSEL_DOTS_SELECTOR = '#selfCheckDots';
 const CAROUSEL_PROGRESS_SELECTOR = '#selfCheckProgress';
 const CAROUSEL_STATUS_SELECTOR = '#selfCheckStatus';
+const TESTIMONIALS_CAROUSEL_SELECTOR = '#testimonialsCarousel';
+const TESTIMONIALS_TRACK_SELECTOR = '.testimonials-track';
+const TESTIMONIALS_CARD_SELECTOR = '.testimonial-card';
+const TESTIMONIALS_PREV_SELECTOR = '.testimonials-prev';
+const TESTIMONIALS_NEXT_SELECTOR = '.testimonials-next';
+const TESTIMONIALS_DOTS_SELECTOR = '#testimonialsDots';
+const TESTIMONIALS_STATUS_SELECTOR = '#testimonialsStatus';
 const DOT_BUTTON_CLASS = 'self-check-dot';
+const TESTIMONIAL_DOT_CLASS = 'testimonial-dot';
 const SWIPE_THRESHOLD_PX = 45;
 const AUTOPLAY_DELAY_MS = 4800;
 const TYPE_GROUP = 'group';
@@ -58,6 +66,7 @@ const pricesData = {
 const faqItems = document.querySelectorAll('.faq-item');
 const ctaButtons = document.querySelectorAll(CTA_SELECTOR);
 const selfCheckCarousel = document.querySelector(CAROUSEL_SELECTOR);
+const testimonialsCarousel = document.querySelector(TESTIMONIALS_CAROUSEL_SELECTOR);
 const participantTypeButtons = document.querySelectorAll('#participantTypeToggle .toggle-btn');
 const formatCards = document.querySelectorAll('.format-card');
 const chooseButtons = document.querySelectorAll('.choose-format');
@@ -244,6 +253,131 @@ function bindSelfCheckCarousel() {
     resetAutoplay();
 }
 
+function bindTestimonialsCarousel() {
+    if (!testimonialsCarousel) {
+        return;
+    }
+
+    const track = testimonialsCarousel.querySelector(TESTIMONIALS_TRACK_SELECTOR);
+    const cards = Array.from(testimonialsCarousel.querySelectorAll(TESTIMONIALS_CARD_SELECTOR));
+    const prevButton = testimonialsCarousel.querySelector(TESTIMONIALS_PREV_SELECTOR);
+    const nextButton = testimonialsCarousel.querySelector(TESTIMONIALS_NEXT_SELECTOR);
+    const dotsContainer = document.querySelector(TESTIMONIALS_DOTS_SELECTOR);
+    const status = document.querySelector(TESTIMONIALS_STATUS_SELECTOR);
+
+    if (!track || !cards.length || !prevButton || !nextButton || !dotsContainer || !status) {
+        return;
+    }
+
+    let currentIndex = 0;
+    let autoPlayTimerId = null;
+    let touchStartX = 0;
+    let touchCurrentX = 0;
+    let isPointerDown = false;
+
+    function updateCarousel() {
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        status.textContent = `${currentIndex + 1} / ${cards.length}`;
+
+        cards.forEach((card, index) => {
+            card.classList.toggle(ACTIVE_CLASS, index === currentIndex);
+        });
+
+        Array.from(dotsContainer.children).forEach((dot, index) => {
+            dot.classList.toggle(ACTIVE_CLASS, index === currentIndex);
+        });
+
+        prevButton.disabled = currentIndex === 0;
+        nextButton.disabled = currentIndex === cards.length - 1;
+    }
+
+    function goToSlide(index) {
+        currentIndex = Math.max(0, Math.min(index, cards.length - 1));
+        updateCarousel();
+    }
+
+    function goToNextSlide() {
+        const nextIndex = currentIndex === cards.length - 1 ? 0 : currentIndex + 1;
+        goToSlide(nextIndex);
+    }
+
+    function resetAutoplay() {
+        if (autoPlayTimerId) {
+            window.clearInterval(autoPlayTimerId);
+        }
+
+        autoPlayTimerId = window.setInterval(goToNextSlide, AUTOPLAY_DELAY_MS + 1400);
+    }
+
+    function handleManualNavigation(targetIndex) {
+        goToSlide(targetIndex);
+        resetAutoplay();
+    }
+
+    function onTouchStart(event) {
+        if (!event.touches.length) {
+            return;
+        }
+
+        isPointerDown = true;
+        touchStartX = event.touches[0].clientX;
+        touchCurrentX = touchStartX;
+    }
+
+    function onTouchMove(event) {
+        if (!isPointerDown || !event.touches.length) {
+            return;
+        }
+
+        touchCurrentX = event.touches[0].clientX;
+    }
+
+    function onTouchEnd() {
+        if (!isPointerDown) {
+            return;
+        }
+
+        const deltaX = touchCurrentX - touchStartX;
+        isPointerDown = false;
+
+        if (Math.abs(deltaX) < SWIPE_THRESHOLD_PX) {
+            return;
+        }
+
+        if (deltaX < 0) {
+            handleManualNavigation(currentIndex + 1);
+            return;
+        }
+
+        handleManualNavigation(currentIndex - 1);
+    }
+
+    cards.forEach((_, index) => {
+        const dotButton = document.createElement('button');
+        dotButton.type = 'button';
+        dotButton.className = TESTIMONIAL_DOT_CLASS;
+        dotButton.setAttribute('aria-label', `Перейти к отзыву ${index + 1}`);
+        dotButton.addEventListener('click', () => handleManualNavigation(index));
+        dotsContainer.appendChild(dotButton);
+    });
+
+    prevButton.addEventListener('click', () => handleManualNavigation(currentIndex - 1));
+    nextButton.addEventListener('click', () => handleManualNavigation(currentIndex + 1));
+
+    testimonialsCarousel.addEventListener('touchstart', onTouchStart, { passive: true });
+    testimonialsCarousel.addEventListener('touchmove', onTouchMove, { passive: true });
+    testimonialsCarousel.addEventListener('touchend', onTouchEnd);
+    testimonialsCarousel.addEventListener('mouseenter', () => {
+        if (autoPlayTimerId) {
+            window.clearInterval(autoPlayTimerId);
+        }
+    });
+    testimonialsCarousel.addEventListener('mouseleave', resetAutoplay);
+
+    updateCarousel();
+    resetAutoplay();
+}
+
 function formatPrice(price) {
     if (price === null || price === undefined) {
         return '—';
@@ -371,6 +505,7 @@ function bindFormatChooseButtons() {
 bindFaqAccordion();
 bindCtaButtons();
 bindSelfCheckCarousel();
+bindTestimonialsCarousel();
 bindParticipantTypeToggle();
 bindFormatChooseButtons();
 updateAllPrices();

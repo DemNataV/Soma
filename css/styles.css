@@ -967,21 +967,92 @@ section:last-child {
     margin: 0 auto;
 }
 
-.testimonial {
-    background: var(--color-surface-muted);
-    padding: 1.8rem;
-    border-radius: 28px;
-    margin-bottom: 1.5rem;
+.testimonials-section {
+    position: relative;
+}
+
+.testimonials-carousel-shell {
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.testimonials-carousel {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.testimonials-viewport {
+    overflow: hidden;
+    flex: 1;
+    border-radius: 30px;
+}
+
+.testimonials-track {
+    display: flex;
+    transition: transform 0.45s ease;
+    will-change: transform;
+}
+
+.testimonial-card {
+    min-width: 100%;
+    padding: 2rem;
+    border-radius: 30px;
+    background: linear-gradient(180deg, rgba(255, 250, 240, 0.96), rgba(245, 239, 230, 0.9));
+    border: 1px solid rgba(198, 123, 75, 0.16);
+    box-shadow: 0 16px 36px rgba(57, 38, 23, 0.08);
+}
+
+.testimonial-text {
+    font-size: 1.35rem;
+    line-height: 1.55;
     font-style: italic;
 }
 
 .testimonial-author {
-    margin-top: 0.8rem;
+    margin-top: 1rem;
     font-style: normal;
     font-weight: 500;
     font-family: 'Inter', sans-serif;
     font-size: 0.9rem;
     color: var(--color-success);
+}
+
+.testimonials-carousel-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.testimonials-status {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+    color: rgba(44, 44, 44, 0.72);
+}
+
+.testimonials-dots {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.testimonial-dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    border: none;
+    border-radius: 50%;
+    background: rgba(198, 123, 75, 0.28);
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.testimonial-dot.active {
+    background: var(--color-accent);
+    transform: scale(1.15);
 }
 
 .faq-item {
@@ -1117,6 +1188,22 @@ section:last-child {
 
     .result-card {
         padding: 1.1rem;
+    }
+
+    .testimonials-carousel {
+        gap: 0.65rem;
+    }
+
+    .testimonial-card {
+        padding: 1.4rem;
+    }
+
+    .testimonial-text {
+        font-size: 1.08rem;
+    }
+
+    .testimonials-carousel-footer {
+        flex-direction: column;
     }
 }
 
