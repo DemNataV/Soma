@@ -31,35 +31,35 @@ const PAIR_LABEL = 'пары';
 const INDIVIDUAL_LABEL = 'индивидуального формата';
 
 const pricesData = {
-    silence: {
-        group: { single: 2500, cycle4: 9000, cycle8: 16000 },
-        pair: { single: 3500, cycle4: 12600, cycle8: 22400 },
-        individual: { single: 5000, cycle4: 18000, cycle8: 32000 },
+    solo: {
+        group: { single: 2000, cycle4: null, cycle8: null },
+        pair: { single: 3500, cycle4: null, cycle8: null },
+        individual: { single: 5000, cycle4: null, cycle8: null },
     },
-    touch: {
-        group: { single: 3500, cycle4: 12600, cycle8: 22400 },
-        pair: { single: 7500, cycle4: 27000, cycle8: 48000 },
-        individual: { single: 5500, cycle4: 19800, cycle8: 35200 },
-    },
-    ground: {
-        group: { single: 3200, cycle4: 11520, cycle8: 20480 },
-        pair: { single: 7000, cycle4: 25200, cycle8: 44800 },
-        individual: { single: 5000, cycle4: 18000, cycle8: 32000 },
-    },
-    body: {
-        group: { single: 3800, cycle4: 13680, cycle8: 24320 },
-        pair: { single: 8500, cycle4: 30600, cycle8: 54400 },
-        individual: { single: 7000, cycle4: 25200, cycle8: 44800 },
-    },
-    heat: {
-        group: { single: 5500, cycle4: 19800, cycle8: 35200 },
-        pair: { single: 12000, cycle4: 43200, cycle8: 76800 },
-        individual: { single: 10000, cycle4: 36000, cycle8: 64000 },
-    },
-    deep: {
+    classic: {
         group: null,
-        pair: { single: 9000, cycle4: 32400, cycle8: 57600 },
-        individual: { single: 7500, cycle4: 27000, cycle8: 48000 },
+        pair: { single: 6000, cycle4: null, cycle8: null },
+        individual: { single: 7500, cycle4: null, cycle8: null },
+    },
+    together: {
+        group: { single: 3500, cycle4: null, cycle8: null },
+        pair: { single: 6000, cycle4: null, cycle8: null },
+        individual: null,
+    },
+    'warm-group': {
+        group: { single: 5500, cycle4: null, cycle8: null },
+        pair: { single: 3500, cycle4: null, cycle8: null },
+        individual: null,
+    },
+    'sauna-group': {
+        group: { single: 6500, cycle4: null, cycle8: null },
+        pair: { single: 4000, cycle4: null, cycle8: null },
+        individual: null,
+    },
+    'sauna-deep': {
+        group: null,
+        pair: { single: 9000, cycle4: null, cycle8: null },
+        individual: { single: 11000, cycle4: null, cycle8: null },
     },
 };
 
@@ -386,21 +386,8 @@ function formatPrice(price) {
     return `${price.toLocaleString()} ₽`;
 }
 
-function formatSavings(single, cycle4, cycle8) {
-    let savings4 = '';
-    let savings8 = '';
-
-    if (single && cycle4) {
-        const save4 = single * 4 - cycle4;
-        savings4 = `<span class="savings">(- ${save4.toLocaleString()} ₽)</span>`;
-    }
-
-    if (single && cycle8) {
-        const save8 = single * 8 - cycle8;
-        savings8 = `<span class="savings">(- ${save8.toLocaleString()} ₽)</span>`;
-    }
-
-    return { savings4, savings8 };
+function formatSavings() {
+    return '';
 }
 
 function getParticipantLabel(type) {
@@ -441,29 +428,16 @@ function updateAllPrices() {
 
         card.classList.remove('disabled-card');
 
-        const { single, cycle4, cycle8 } = typePrices;
-        const { savings4, savings8 } = formatSavings(single, cycle4, cycle8);
+        const { single } = typePrices;
+        const savings = formatSavings();
 
         pricingBlock.innerHTML = `
             <div class="pricing-note">цена указана за человека</div>
             <div class="pricing-row">
-                <span class="pricing-label">Разово:</span>
+                <span class="pricing-label">Разовое посещение:</span>
                 <span class="pricing-value-wrap">
                     <span class="pricing-value">${formatPrice(single)}</span>
-                </span>
-            </div>
-            <div class="pricing-row">
-                <span class="pricing-label">Цикл 4 встречи:</span>
-                <span class="pricing-value-wrap">
-                    <span class="pricing-value">${formatPrice(cycle4)}</span>
-                    ${savings4}
-                </span>
-            </div>
-            <div class="pricing-row">
-                <span class="pricing-label">Абонемент 8 встреч:</span>
-                <span class="pricing-value-wrap">
-                    <span class="pricing-value">${formatPrice(cycle8)}</span>
-                    ${savings8}
+                    ${savings}
                 </span>
             </div>
         `;
