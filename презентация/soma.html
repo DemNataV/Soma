@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Soma — презентация концепта | Телесный интерфейс</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #D9C9B6;
+            font-family: 'Cormorant Garamond', serif;
+            color: #2C2C2C;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* presentation container */
+        .presentation {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease-in-out, visibility 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        .slide-content {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(255, 250, 240, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(198,123,75,0.2);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 600;
+            color: #C67B4B;
+            margin-bottom: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            color: #2C2C2C;
+            font-family: 'Inter', sans-serif;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #C67B4B;
+            margin-bottom: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            color: #6A8A6A;
+            margin-bottom: 2rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            background: #FEFAF5;
+            padding: 1.2rem;
+            border-radius: 24px;
+            border: 1px solid #e2d4c4;
+        }
+
+        .card h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #C67B4B;
+            margin-bottom: 0.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .check-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 0.8rem;
+            margin: 1.5rem 0;
+        }
+        .check-item {
+            background: rgba(255,250,240,0.6);
+            padding: 0.6rem 1rem;
+            border-radius: 48px;
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            border: 1px solid rgba(198,123,75,0.2);
+        }
+
+        .price-comparison {
+            background: #F5EFE6;
+            border-radius: 24px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+        }
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .total-savings {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #6A8A6A;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .nav-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            gap: 1rem;
+        }
+        .nav-btn {
+            background: #C67B4B;
+            color: white;
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: monospace;
+        }
+        .nav-btn:hover {
+            background: #a85e34;
+            transform: scale(1.05);
+        }
+        .slide-counter {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(44,44,44,0.7);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            z-index: 100;
+        }
+        @media (max-width: 768px) {
+            .slide-content { padding: 1.5rem; }
+            .grid-3 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="presentation" id="presentation">
+    <!-- Слайд 1: Титул -->
+    <div class="slide active" data-index="0">
+        <div class="slide-content" style="text-align: center;">
+            <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px; color: #6A8A6A; margin-bottom: 1rem;">телесный интерфейс</div>
+            <h1 style="font-size: 5rem;">Soma</h1>
+            <div class="subhead" style="font-size: 1.4rem;">Три проверяемых сигнала твоего тела.<br>Опора. Импульс. Фокус.</div>
+            <div style="margin-top: 2rem; font-family: 'Inter', sans-serif; font-size: 0.9rem;">Не вера. Тепло, чай и тишина.</div>
+            <div style="margin-top: 3rem; font-style: italic;">«Тело — не оболочка, а сама жизнь. Просто ты забыл, как его чувствовать»</div>
+        </div>
+    </div>
+
+    <!-- Слайд 2: Что такое Soma? -->
+    <div class="slide" data-index="1">
+        <div class="slide-content">
+            <h2>Что такое Soma?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;">Soma — это не спа, не массаж и не психотерапия. Это <strong>третий путь</strong>: групповая телесная практика, где всё можно проверить на себе за 30 секунд.</p>
+            <p style="margin-bottom: 1.5rem;">Мы не лечим тело. Мы возвращаем человеку управление над ним — через тепло, прикосновение, чай и тишину. Мы не просим верить. Мы просим пробовать.</p>
+            <div class="price-comparison" style="background: #FEFAF5;">
+                <p><strong>Коротко:</strong> Телесный интерфейс. Три проверяемых сигнала: опора, импульс, фокус.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Слайд 3: Философия -->
+    <div class="slide" data-index="2">
+        <div class="slide-content">
+            <h2>Философия</h2>
+            <p>Современный человек живёт в перегруженном «фокусе» (шея, глаза, постоянное сканирование) и замороженной «опоре» (ноги, таз, потеря контакта с землёй). Голова бежит, тело отстаёт.</p>
+            <p>Исправить это головой нельзя — только через тело, тепло и созерцание.</p>
+            <div class="grid-3" style="margin-top: 1.5rem;">
+                <div class="card"><h4>Буддийская внимательность</h4><div>Умение 3 минуты смотреть на чашку чая, не хватаясь за телефон.</div></div>
+                <div class="card"><h4>Даосские техники</h4><div>Проверяемые эксперименты с диафрагмой, стопами и шеей.</div></div>
+                <div class="card"><h4>Чайная церемония</h4><div>Способ закрепить состояние через вкус и тепло.</div></div>
+            </div>
+            <p style="margin-top: 1rem; font-style: italic;">Мы снимаем мистическую обёртку. Ты не обязан ни во что верить. Ты просто пробуешь.</p>
+        </div>
+    </div>
+
+    <!-- Слайд 4: Три потока (проверяемая модель) -->
+    <div class="slide" data-index="3">
+        <div class="slide-content">
+            <h2>Три потока</h2>
+            <div class="grid-3">
+                <div class="card"><h4>🦶 Опора</h4><div>Сядь, подними пятку на 1 см — тело насторожилось? Опусти. Когда стопа касается опоры, мозг получает сигнал «угрозы нет».</div></div>
+                <div class="card"><h4>🌬️ Импульс</h4><div>Рука на животе, рука на груди. Вдохни так, чтобы сначала надулся живот. Диафрагма связана с блуждающим нервом.</div></div>
+                <div class="card"><h4>👁️ Фокус</h4><div>Закрой глаза, медленно води глазами вправо-влево. Шея и глаза — единственная часть тела, которая не выключается даже во сне.</div></div>
+            </div>
+            <p class="subhead" style="margin-top: 1rem;">Без магии. Только физиология, которую ты можешь проверить сам.</p>
+        </div>
+    </div>
+
+    <!-- Слайд 5: Для кого (самоощущение) -->
+    <div class="slide" data-index="4">
+        <div class="slide-content">
+            <h2>Ты узнаёшь себя?</h2>
+            <div class="check-list">
+                <div class="check-item">🪫 Просыпаюсь уже уставшим</div>
+                <div class="check-item">🪨 Тело чувствую, только когда оно болит</div>
+                <div class="check-item">📡 Внутри — постоянное сканирование «всё ли в порядке»</div>
+                <div class="check-item">☕ Пью чай на ходу, не помню вкуса</div>
+                <div class="check-item">🌀 Лежу на диване, но внутри всё равно бегу</div>
+                <div class="check-item">❓ Не понимаю, чего хочу на самом деле</div>
+                <div class="check-item">🔒 Эмоции застревают в теле — злость в кулаках, тревога в шее</div>
+                <div class="check-item">🔬 Верю только тому, что можно проверить на себе (без «энергий»)</div>
+            </div>
+            <div class="subhead" style="text-align: center; margin-top: 1rem;">⚡ Если хотя бы 2–3 пункта — Soma для тебя.</div>
+        </div>
+    </div>
+
+    <!-- Слайд 6: Формат сессии -->
+    <div class="slide" data-index="5">
+        <div class="slide-content">
+            <h2>Один сеанс. 3 часа. 4–6 человек.</h2>
+            <div class="grid-3">
+                <div class="card"><h4>1. ТЕПЛО</h4><div>20 мин. Горячие ванны для стоп + массаж кистей мячиком.</div></div>
+                <div class="card"><h4>2. ДИАГНОСТИКА</h4><div>20 мин. Сканируем три зоны — тепло, холод, тяжесть.</div></div>
+                <div class="card"><h4>3. ТЕЛЕСНАЯ РАБОТА</h4><div>50 мин. Самомассаж + парные растяжки (ты говоришь «стоп»).</div></div>
+                <div class="card"><h4>4. ЧАЙ</h4><div>40 мин. Шу пуэр или те гуань инь. Без разговоров о работе.</div></div>
+            </div>
+            <p class="subhead" style="margin-top: 1rem;">В конце — 2–3 приёма для дома. Без домашних заданий.</p>
+            <p>Выдаём чистую хлопковую одежду. Телефоны остаются в боксе на 3 часа.</p>
+        </div>
+    </div>
+
+    <!-- Слайд 7: Цены и выгода -->
+    <div class="slide" data-index="6">
+        <div class="slide-content">
+            <h2>Экономия 25 000 ₽</h2>
+            <div class="price-comparison">
+                <div class="price-row"><span>Психолог (3 ч)</span><span>15 000 ₽</span></div>
+                <div class="price-row"><span>Тайский массаж (3 ч)</span><span>12 000 ₽</span></div>
+                <div class="price-row"><span>Сауна / баня (3 ч)</span><span>3 000 ₽</span></div>
+                <div class="price-row"><span>Чайная церемония</span><span>2 500 ₽</span></div>
+                <div class="price-row" style="border-top: 2px solid #C67B4B; margin-top: 0.5rem; padding-top: 0.5rem;"><strong>Отдельно</strong><span><strong>32 500 ₽</strong></span></div>
+                <div class="price-row"><span><strong>Soma (групповая сессия)</strong></span><span><strong>7 500 ₽</strong></span></div>
+                <div class="total-savings">💎 Экономия 25 000 ₽ (75%)</div>
+            </div>
+            <div class="grid-3" style="margin-top: 1rem;">
+                <div class="card"><h4>Пробное</h4><div>5 000 ₽</div><div class="fine-print">для новых</div></div>
+                <div class="card"><h4>Цикл 4 встреч</h4><div>27 000 ₽</div><div class="fine-print">экономия 10%</div></div>
+                <div class="card"><h4>Абонемент 8</h4><div>48 000 ₽</div><div class="fine-print">экономия 20%</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Слайд 8: Клубная карта и акции -->
+    <div class="slide" data-index="7">
+        <div class="slide-content">
+            <h2>Клубная карта Soma</h2>
+            <div class="grid-3">
+                <div class="card"><h4>Soma Friend</h4><div>5% скидка</div><div>после 3–5 сессий</div></div>
+                <div class="card"><h4>Soma Master</h4><div>10% скидка</div><div>после 6–10 сессий</div></div>
+                <div class="card"><h4>Soma Guru</h4><div>15% + чай в подарок</div><div>от 11 сессий</div></div>
+            </div>
+            <div class="price-comparison" style="margin-top: 1rem; text-align: center;">
+                <p><strong>Приведи друга</strong> → ты получаешь 20% скидку, друг — 15% на первую сессию.</p>
+                <p style="margin-top: 0.5rem;">🎁 Ваша выгода: до 1 500 ₽ за каждого друга</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Слайд 9: Миссия и видение -->
+    <div class="slide" data-index="8">
+        <div class="slide-content">
+            <h2>Миссия</h2>
+            <p style="font-size: 1.3rem; font-style: italic; margin-bottom: 2rem;">Вернуть человеку управление телом — через практику, а не через веру. Сделать заботу о себе скучной, повторяемой и понятной. Как чистка кэша, но для нервной системы.</p>
+            <h2 style="margin-top: 2rem;">Видение</h2>
+            <p>Soma — это первый шаг к тому, чтобы перестать быть «головой на палке» и снова стать телом. Мы не лечим. Мы напоминаем.</p>
+            <div class="price-comparison" style="margin-top: 2rem; text-align: center;">
+                <p>«Тело — не оболочка, а сама жизнь. Просто ты забыл, как его чувствовать»</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Слайд 10: Что мы не делаем + контакты -->
+    <div class="slide" data-index="9">
+        <div class="slide-content">
+            <h2>Что мы не делаем</h2>
+            <div class="check-list">
+                <div class="check-item">❌ Не лечим травмы и болезни</div>
+                <div class="check-item">❌ Не анализируем детство и отношения</div>
+                <div class="check-item">❌ Не продаём «энергии» и «просветление»</div>
+                <div class="check-item">❌ Не требуем раздеваться</div>
+                <div class="check-item">❌ Не даём домашних заданий</div>
+                <div class="check-item">❌ Не используем эзотерическую лексику</div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <p><strong>Soma</strong> — телесный интерфейс</p>
+                <p>Telegram: @soma_space | Email: hello@soma.space</p>
+                <p class="subhead" style="margin-top: 1rem;">Не вера. Тепло, чай и тишина.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nav-controls">
+    <button class="nav-btn" id="prevBtn">←</button>
+    <button class="nav-btn" id="nextBtn">→</button>
+</div>
+<div class="slide-counter" id="slideCounter">1 / 10</div>
+
+<script>
+    const slides = document.querySelectorAll('.slide');
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+    const counter = document.getElementById('slideCounter');
+
+    function updateSlides() {
+        slides.forEach((slide, index) => {
+            if (index === currentSlide) {
+                slide.classList.add('active');
+            } else {
+                slide.classList.remove('active');
+            }
+        });
+        counter.innerText = (currentSlide + 1) + ' / ' + totalSlides;
+    }
+
+    function nextSlide() {
+        if (currentSlide < totalSlides - 1) {
+            currentSlide++;
+            updateSlides();
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlide > 0) {
+            currentSlide--;
+            updateSlides();
+        }
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', nextSlide);
+    document.getElementById('prevBtn').addEventListener('click', prevSlide);
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // начальное обновление
+    updateSlides();
+</script>
+</body>
+</html>

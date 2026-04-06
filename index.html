@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Soma — телесный интерфейс</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="container">
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-badge">телесный интерфейс</div>
+        <h1>Soma</h1>
+        <div class="subhead">Три проверяемых сигнала твоего тела.<br>Опора. Импульс. Фокус.</div>
+        <a href="#" class="btn" id="mainCta">Попробовать на себе</a>
+        <div class="fine-print mt-2">Группа до 6 человек. 3 часа. Чай. Тепло. Без телефонов.</div>
+    </section>
+
+    <!-- 3 эксперимента -->
+    <section>
+        <h2 class="text-center">Проверь сам. 30 секунд.</h2>
+        <div class="experiments-grid">
+            <div class="exp-card"><h3>Опора</h3><p>Сядь. Подними пятку на 1 см. Почувствовал, как тело насторожилось? Опусти. Разница есть?</p><div class="exp-note">Когда стопа касается опоры полностью, мозг получает сигнал: «угрозы нет».</div></div>
+            <div class="exp-card"><h3>Импульс</h3><p>Положи руку на живот, другую на грудь. Вдохни так, чтобы сначала надулся живот. А теперь наоборот.</p><div class="exp-note">Диафрагма напрямую связана с блуждающим нервом. Её подвижность = расслабление.</div></div>
+            <div class="exp-card"><h3>Фокус</h3><p>Закрой глаза. Медленно поводи глазами вправо-влево, не двигая головой. Через минуту открой.</p><div class="exp-note">Шея и глаза — единственная часть тела, которая не выключается даже во сне.</div></div>
+        </div>
+        <p class="text-center fine-print">Никакой магии. Только физиология, которую ты можешь проверить сам.</p>
+    </section>
+
+    <!-- НОВЫЙ БЛОК: ТЫ УЗНАЁШЬ СЕБЯ? -->
+    <section class="self-check-section">
+        <h2 class="text-center">Ты узнаёшь себя?</h2>
+        <div class="self-check-carousel-shell">
+            <div class="self-check-carousel" id="selfCheckCarousel">
+                <button class="carousel-nav carousel-prev" type="button" aria-label="Предыдущий слайд">←</button>
+                <div class="self-check-viewport">
+                    <div class="self-check-track">
+                        <article class="check-card active">
+                            <div class="check-card-header">
+                                <div>
+                                    <div class="check-card-kicker">Сигнал тела</div>
+                                    <div class="check-card-meta">
+                                        <div class="check-card-number">1</div>
+                                        <div>
+                                            <h3 class="check-card-title">Уставшая голова</h3>
+                                            <div class="check-card-status">● Часто начинается с утра</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="check-card-text">Ты просыпаешься уже уставшим. К вечеру голова — как переполненная папка «Downloads». Шея и плечи — каменные. Ты знаешь, что надо «расслабиться», но не помнишь, как это делается без вина или сериала.</p>
+                        </article>
+                        <article class="check-card">
+                            <div class="check-card-header">
+                                <div>
+                                    <div class="check-card-kicker">Сигнал тела</div>
+                                    <div class="check-card-meta">
+                                        <div class="check-card-number">2</div>
+                                        <div>
+                                            <h3 class="check-card-title">Замороженное тело</h3>
+                                            <div class="check-card-status">● Контакт включается только через боль</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="check-card-text">Ты часами сидишь за столом / рулём / с телефоном. Твоё тело — просто каркас, чтобы доносить голову от точки А до точки Б. Ты чувствуешь его, только когда оно болит. Остальное время — тишина.</p>
+                        </article>
+                        <article class="check-card">
+                            <div class="check-card-header">
+                                <div>
+                                    <div class="check-card-kicker">Сигнал тела</div>
+                                    <div class="check-card-meta">
+                                        <div class="check-card-number">3</div>
+                                        <div>
+                                            <h3 class="check-card-title">Тревожное сканирование</h3>
+                                            <div class="check-card-status">● Фоновый радар не выключается</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="check-card-text">Ты постоянно сканируешь пространство: всё ли в порядке, не случилось ли чего, не забыл ли, не пропустил. Даже когда ты «отдыхаешь», внутри работает фоновый радар. От этого устаёшь сильнее, чем от работы.</p>
+                        </article>
+                        <article class="check-card">
+                            <div class="check-card-header">
+                                <div>
+                                    <div class="check-card-kicker">Сигнал тела</div>
+                                    <div class="check-card-meta">
+                                        <div class="check-card-number">4</div>
+                                        <div>
+                                            <h3 class="check-card-title">Вечная спешка</h3>
+                                            <div class="check-card-status">● Даже отдых ощущается как гонка</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="check-card-text">Ты не помнишь, когда в последний раз делал что-то не спеша. Даже чай пьёшь на ходу. Твоё тело живёт в режиме «быстрее, ещё быстрее», а внутри — тупая тяжесть, будто тащишь за собой груз.</p>
+                        </article>
+                        <article class="check-card">
+                            <div class="check-card-header">
+                                <div>
+                                    <div class="check-card-kicker">Сигнал тела</div>
+                                    <div class="check-card-meta">
+                                        <div class="check-card-number">5</div>
+                                        <div>
+                                            <h3 class="check-card-title">Потеря контакта с собой</h3>
+                                            <div class="check-card-status">● Голова решает, тело молчит</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="check-card-text">Ты не понимаешь, чего хочешь. Не знаешь, нравится тебе что-то или нет. Тело не подаёт сигналов — или ты разучился их слышать. Ты принимаешь решения головой, но внутри — пустота или раздражение.</p>
+                        </article>
+                        <article class="check-card">
+                            <div class="check-card-header">
+                                <div>
+                                    <div class="check-card-kicker">Сигнал тела</div>
+                                    <div class="check-card-meta">
+                                        <div class="check-card-number">6</div>
+                                        <div>
+                                            <h3 class="check-card-title">Хроническое напряжение «без причины»</h3>
+                                            <div class="check-card-status">● Организм будто ждёт опасность</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="check-card-text">Ты не на войне, не в бегах, но твоё тело ведёт себя так, будто каждую минуту может случиться что-то ужасное. Живот поджат, плечи вверх, дыхание короткое. Ты устал не от дел — от самого себя.</p>
+                        </article>
+                        <article class="check-card">
+                            <div class="check-card-header">
+                                <div>
+                                    <div class="check-card-kicker">Сигнал тела</div>
+                                    <div class="check-card-meta">
+                                        <div class="check-card-number">7</div>
+                                        <div>
+                                            <h3 class="check-card-title">Невозможность остановиться</h3>
+                                            <div class="check-card-status">● Тело лежит, нервная система бежит</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="check-card-text">Ты лежишь на диване, но внутри всё равно бежишь. Прокручиваешь разговоры, планы, сценарии. Твоё тело отдыхает, а нервная система — нет. Ты не умеешь «просто быть».</p>
+                        </article>
+                        <article class="check-card">
+                            <div class="check-card-header">
+                                <div>
+                                    <div class="check-card-kicker">Сигнал тела</div>
+                                    <div class="check-card-meta">
+                                        <div class="check-card-number">8</div>
+                                        <div>
+                                            <h3 class="check-card-title">Эмоции через тело</h3>
+                                            <div class="check-card-status">● Чувства читаются через зажимы</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="check-card-text">Ты замечаешь, что злишься, когда сжимаются кулаки. Грустишь — когда тяжелеет грудная клетка. Тревожишься — когда холодеют стопы. Но ты не знаешь, что с этим делать. Только подавлять или терпеть.</p>
+                        </article>
+                        <article class="check-card">
+                            <div class="check-card-header">
+                                <div>
+                                    <div class="check-card-kicker">Сигнал тела</div>
+                                    <div class="check-card-meta">
+                                        <div class="check-card-number">9</div>
+                                        <div>
+                                            <h3 class="check-card-title">Усталость от чужих ожиданий</h3>
+                                            <div class="check-card-status">● Отдых начинается, когда никто не просит</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="check-card-text">Ты привык быть удобным. Говорить «да», когда хочется сказать «нет». Твоё тело давно забыло, что такое расслабление без причины. Отдых для тебя — это когда никто ничего не просит. Но даже тогда ты не отдыхаешь.</p>
+                        </article>
+                        <article class="check-card">
+                            <div class="check-card-header">
+                                <div>
+                                    <div class="check-card-kicker">Сигнал тела</div>
+                                    <div class="check-card-meta">
+                                        <div class="check-card-number">10</div>
+                                        <div>
+                                            <h3 class="check-card-title">Тихий скептик</h3>
+                                            <div class="check-card-status">● Нужны понятные инструменты, не мистика</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="check-card-text">Ты не веришь в чакры, аффирмации и энергетические практики. Но ты замечаешь, что после душа, бани или просто тёплой ванны голова становится яснее. Ты хочешь понятных инструментов, а не красивых слов.</p>
+                        </article>
+                    </div>
+                </div>
+                <button class="carousel-nav carousel-next" type="button" aria-label="Следующий слайд">→</button>
+            </div>
+            <div class="self-check-carousel-footer">
+                <div class="self-check-status" id="selfCheckStatus">1 / 10</div>
+                <div class="self-check-dots" id="selfCheckDots" aria-label="Навигация по слайдам"></div>
+            </div>
+            <div class="self-check-progress" id="selfCheckProgress"></div>
+        </div>
+        <div class="self-check-footer">
+            ⚡ Если хотя бы 2–3 пункта — Soma для тебя.
+        </div>
+    </section>
+
+    <!-- Структура сеанса -->
+    <section>
+        <h2 class="text-center">Структура сеанса</h2>
+        <div class="steps">
+            <div class="step"><div class="step-number">1</div><div class="step-title">ЧАЙНЫЙ КРУГ</div><div>30 мин.<br>Садимся с чашкой чая. Выявляем проблематику.</div></div>
+            <div class="step"><div class="step-number">2</div><div class="step-title">ТЕПЛО ДЛЯ ТЕЛА</div><div>20 мин.<br>Учимся заботиться о теле. Окутываем тело теплом. Тело получает сигнал «можно расслабиться».</div></div>
+            <div class="step"><div class="step-number">3</div><div class="step-title">ИССЛЕДОВАНИЕ ЗАЖИМОВ</div><div>70 мин.<br>Самомассаж, парное сканирование, мягкие растяжки. Не массаж — диалог с телом.</div></div>
+            <div class="step"><div class="step-number">4</div><div class="step-title">ЧАЙ И ДИАЛОГ</div><div>90 мин.<br>Долгая чайная церемония. Учимся чувствовать свое состояние в моменте. Учимся давать себе право на отдых. Учимся отдыхать через восприятие.</div></div>
+        </div>
+        <p class="text-center fine-print">Внутри сеанса нет спешки: ритм построен так, чтобы тело успело перестроиться, а не «выполнить практику».</p>
+    </section>
+
+    <!-- КАЛЬКУЛЯТОР ВЫГОДЫ -->
+    <section>
+        <h2 class="text-center">Сколько вы экономите?</h2>
+        <div class="calculator" id="savingsCalculator">
+            <div class="calc-row"><span class="calc-label">Психолог (3 ч):</span><span class="calc-value">15 000 ₽</span></div>
+            <div class="calc-row"><span class="calc-label">Тайский массаж (3 ч):</span><span class="calc-value">12 000 ₽</span></div>
+            <div class="calc-row"><span class="calc-label">Сауна / баня (3 ч):</span><span class="calc-value">3 000 ₽</span></div>
+            <div class="calc-row"><span class="calc-label">Чайная церемония:</span><span class="calc-value">2 500 ₽</span></div>
+            <div class="calc-row" style="border-top: 2px solid #C67B4B; padding-top: 0.8rem;"><span class="calc-label">Отдельно:</span><span class="calc-value">32 500 ₽</span></div>
+            <div class="calc-row"><span class="calc-label">Soma (групповая сессия):</span><span class="calc-value">7 500 ₽</span></div>
+            <div class="total-savings">💎 Экономия 25 000 ₽</div>
+            <div class="fine-print">*цены рыночные для СПб/Москва 2026</div>
+        </div>
+    </section>
+
+    <!-- ЦЕНЫ И СКИДКИ -->
+    <section id="pricing">
+        <h2 class="text-center">Выберите формат с выгодой</h2>
+        <div class="pricing-toggle" id="pricingToggleGroup">
+            <button class="toggle-btn active" data-plan="group">Групповые</button>
+            <button class="toggle-btn" data-plan="pair">Парные</button>
+            <button class="toggle-btn" data-plan="individual">Индивидуальные</button>
+        </div>
+
+        <div id="groupPlans" class="pricing-grid">
+            <div class="pricing-card"><div class="savings-badge">🔥 Скидка 33% для новых</div><div class="plan-name">Пробное</div><div class="old-price">7 500 ₽</div><div class="price-value">5 000 ₽</div><div class="savings-amount">Экономия 2 500 ₽</div><ul class="card-features"><li>1 раз для новичков</li><li>3 часа, группа до 6 чел</li><li>Чай, одежда, помещение</li></ul><a href="#" class="btn btn-outline pricing-cta">Записаться</a><div class="price-sub">познакомиться с методом</div></div>
+            <div class="pricing-card highlight"><div class="savings-badge">⭐ Самая популярная</div><div class="plan-name">Разово</div><div class="price-value">7 500 ₽</div><div class="savings-amount">Экономия 25 000 ₽ против рынка</div><ul class="card-features"><li>3 часа полного ритуала</li><li>2 ведущих</li><li>Чайная церемония</li></ul><a href="#" class="btn btn-outline pricing-cta">Выбрать</a><div class="price-sub">честная цена за комплекс</div></div>
+            <div class="pricing-card"><div class="savings-badge">📉 Экономия 10%</div><div class="plan-name">Цикл 4 встреч</div><div class="old-price">30 000 ₽</div><div class="price-value">27 000 ₽</div><div class="savings-amount">Экономия 3 000 ₽</div><ul class="card-features"><li>4 сессии по 3 ч</li><li>Навык закрепляется</li><li>Поддержка группы</li></ul><a href="#" class="btn btn-outline pricing-cta">Взять цикл</a><div class="price-sub">рекомендуемый формат</div></div>
+            <div class="pricing-card"><div class="savings-badge">🏆 Лучшая цена</div><div class="plan-name">Абонемент 8</div><div class="old-price">60 000 ₽</div><div class="price-value">48 000 ₽</div><div class="savings-amount">Экономия 12 000 ₽ (20%)</div><ul class="card-features"><li>8 сессий</li><li>Стабильный контакт с телом</li><li>Подарок: чайная пара</li></ul><a href="#" class="btn btn-outline pricing-cta">Купить абонемент</a><div class="price-sub">для тех, кто хочет глубже</div></div>
+        </div>
+
+        <div id="pairPlans" class="pricing-grid" style="display: none;">
+            <div class="pricing-card"><div class="plan-name">Пара (короткая)</div><div class="price-value">11 000 ₽</div><div class="price-period">за двоих / 2 ч</div><ul class="card-features"><li>5 500 ₽ с человека</li><li>Тепло + диагностика</li><li>Без чайной церемонии</li></ul><a href="#" class="btn btn-outline pricing-cta">Записаться</a><div class="price-sub">знакомство вдвоём</div></div>
+            <div class="pricing-card highlight"><div class="plan-name">Пара (полный)</div><div class="price-value">14 000 ₽</div><div class="price-period">за двоих / 3 ч</div><ul class="card-features"><li>7 000 ₽ с человека</li><li>Полная программа</li><li>Чайная церемония</li></ul><a href="#" class="btn btn-outline pricing-cta">Выбрать пару</a><div class="price-sub">для пар, друзей, коллег</div></div>
+        </div>
+
+        <div id="individualPlans" class="pricing-grid" style="display: none;">
+            <div class="pricing-card"><div class="plan-name">Короткий</div><div class="price-value">8 500 ₽</div><div class="price-period">1,5 часа</div><ul class="card-features"><li>Массаж + диагностика</li><li>Фокус на проблемной зоне</li></ul><a href="#" class="btn btn-outline pricing-cta">Записаться</a></div>
+            <div class="pricing-card"><div class="plan-name">Полный ритуал</div><div class="price-value">13 000 ₽</div><div class="price-period">2,5 часа</div><ul class="card-features"><li>Тепло + тело + чай</li><li>Индивидуальное внимание</li></ul><a href="#" class="btn btn-outline pricing-cta">Выбрать</a></div>
+            <div class="pricing-card"><div class="savings-badge">📉 Экономия 15%</div><div class="plan-name">Цикл 4 индивид.</div><div class="old-price">52 000 ₽</div><div class="price-value">45 000 ₽</div><ul class="card-features"><li>4 × 2,5 ч</li><li>Персональный протокол</li></ul><a href="#" class="btn btn-outline pricing-cta">Забронировать</a></div>
+        </div>
+        <p class="text-center fine-print mt-2">* все цены с учётом выдачи одежды, чая, работы ведущих. Пробное занятие — только один раз.</p>
+    </section>
+
+    <!-- КЛУБНАЯ КАРТА -->
+    <section>
+        <h2 class="text-center">Клубная карта Soma</h2>
+        <div class="club-grid">
+            <div class="club-card"><div class="club-level">Soma Friend</div><div class="club-discount">5%</div><div>после 3–5 сессий</div><div class="fine-print">экономия от 375 ₽/сессия</div></div>
+            <div class="club-card"><div class="club-level">Soma Master</div><div class="club-discount">10%</div><div>после 6–10 сессий</div><div class="fine-print">экономия от 750 ₽/сессия</div></div>
+            <div class="club-card"><div class="club-level">Soma Guru</div><div class="club-discount">15%</div><div>от 11 сессий + чай в подарок</div><div class="fine-print">экономия до 1 125 ₽/сессия</div></div>
+        </div>
+        <div class="text-center"><a href="#" class="btn-outline btn" id="clubBtn">Получить карту →</a></div>
+        <div class="text-center fine-print mt-2">* карта цифровая, действует на групповые и парные сессии</div>
+    </section>
+
+    <!-- АКЦИЯ ПРИВЕДИ ДРУГА -->
+    <section>
+        <h2 class="text-center">Приведи друга — получи скидку</h2>
+        <div style="background:#F5EFE6; border-radius: 28px; padding: 1.5rem; text-align: center;">
+            <p style="font-size: 1.2rem;"><strong>Вы:</strong> 20% скидка на следующую сессию<br>
+            <strong>Друг:</strong> 15% скидка на первое посещение</p>
+            <div class="savings-amount">🎁 Ваша выгода: до 1 500 ₽ за каждого друга</div>
+            <a href="#" class="btn-outline btn mt-2" id="referralBtn">Отправить приглашение</a>
+        </div>
+    </section>
+
+    <!-- РЕЗУЛЬТАТЫ -->
+    <section>
+        <h2 class="text-center">Что изменится через 3 часа</h2>
+        <div class="results-grid">
+            <div class="result-item">☉ Стопы перестанут быть «чужими»</div>
+            <div class="result-item">☉ Дыхание станет глубже</div>
+            <div class="result-item">☉ Ты сможешь назвать, где в теле зажим</div>
+            <div class="result-item">☉ Голова станет легче</div>
+            <div class="result-item">☉ Шея станет теплее</div>
+            <div class="result-item">☉ Ты первый раз за день просто выдохнешь</div>
+        </div>
+        <p class="text-center fine-print">Мы не обещаем «исцеления». Только то, что можно проверить.</p>
+    </section>
+
+    <!-- СТАРАЯ МУДРОСТЬ -->
+    <section>
+        <h2 class="text-center">На чём стоит Soma</h2>
+        <div style="max-width: 760px; margin: 0 auto; font-size: 1.1rem;">
+            <p>Мы опираемся на буддийское созерцание, даосские телесные техники и китайские чайные церемонии. Но мы снимаем мистическую обёртку.</p>
+            <ul style="margin: 1rem 0 1rem 1.5rem;"><li>Буддийская внимательность → просто умение 3 минуты смотреть на чашку чая, не хватаясь за телефон.</li><li>Даосская работа с телом → те же эксперименты с диафрагмой.</li><li>Чайная церемония → способ закрепить состояние через вкус и тепло.</li></ul>
+            <p>Ты не обязан ни во что верить. Ты просто пробуешь.</p>
+        </div>
+    </section>
+
+    <!-- ОТЗЫВЫ -->
+    <section>
+        <h2 class="text-center">Без восторгов. Конкретно.</h2>
+        <div class="testimonial">«Я не верю в чакры. Но после того, как мы 10 минут просто грели ноги и водили глазами, голова стала легче. Это я могу проверить.»<div class="testimonial-author">— Александр, 42, backend-разработчик</div></div>
+        <div class="testimonial">«Я пришла, потому что устала от "проработай своё детство". Здесь никто не лезет в душу. Просто тепло, чай и разрешение ничего не делать 3 часа.»<div class="testimonial-author">— Елена, 48, руководитель отдела</div></div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+        <h2 class="text-center">Коротко о главном</h2>
+        <div style="max-width: 720px; margin: 0 auto;">
+            <div class="faq-item"><div class="faq-question">Это эзотерика? <span>+</span></div><div class="faq-answer">Нет. Мы используем старые практики как рамку, но всё проверяется через ощущения.</div></div>
+            <div class="faq-item"><div class="faq-question">Мне придётся раздеваться? <span>+</span></div><div class="faq-answer">Нет. Выдаём хлопковую одежду.</div></div>
+            <div class="faq-item"><div class="faq-question">А если неприятно, когда трогают? <span>+</span></div><div class="faq-answer">Ты говоришь «стоп» в любой момент. Техники только с согласия.</div></div>
+            <div class="faq-item"><div class="faq-question">Одна сессия поможет? <span>+</span></div><div class="faq-answer">Даст временное облегчение. Цикл из 4 встреч даёт навык.</div></div>
+            <div class="faq-item"><div class="faq-question">Травмы / боли? <span>+</span></div><div class="faq-answer">Острые состояния — нельзя. При хронических — проконсультируйся с врачом. Мы не лечим.</div></div>
+        </div>
+    </section>
+</div>
+
+<footer class="footer">
+    <div class="footer-logo">soma</div>
+    <div style="font-family: 'Inter', sans-serif; margin: 0.5rem 0;">телесный интерфейс</div>
+    <div>Telegram: @soma_space &nbsp;|&nbsp; Email: hello@soma.space</div>
+    <div style="max-width: 500px; margin: 1.5rem auto 0; font-size: 0.9rem;">Мы не лечим тело. Мы возвращаем тебе управление над ним — через тепло, прикосновение, чай и тишину. Ты ни во что не обязан верить. Только пробовать.</div>
+    <div class="fine-print mt-2">© Soma. Сделано в Санкт-Петербурге, 2026</div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
