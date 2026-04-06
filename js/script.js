@@ -1,13 +1,8 @@
-const PLAN_GROUP = 'group';
-const PLAN_PAIR = 'pair';
-const PLAN_INDIVIDUAL = 'individual';
-const DISPLAY_FLEX = 'flex';
-const DISPLAY_NONE = 'none';
 const ACTIVE_CLASS = 'active';
 const OPEN_CLASS = 'open';
 const OPEN_SYMBOL = '−';
 const CLOSED_SYMBOL = '+';
-const CTA_SELECTOR = '#mainCta, .pricing-cta, #clubBtn, #referralBtn';
+const CTA_SELECTOR = '#mainCta, #clubBtn, #referralBtn';
 const CTA_MESSAGE = '✨ Спасибо! Напишите нам в Telegram @soma_space, чтобы записаться или задать вопросы. Подарки и скидки ждут ✨';
 const CAROUSEL_SELECTOR = '#selfCheckCarousel';
 const CAROUSEL_TRACK_SELECTOR = '.self-check-track';
@@ -20,46 +15,54 @@ const CAROUSEL_STATUS_SELECTOR = '#selfCheckStatus';
 const DOT_BUTTON_CLASS = 'self-check-dot';
 const SWIPE_THRESHOLD_PX = 45;
 const AUTOPLAY_DELAY_MS = 4800;
+const TYPE_GROUP = 'group';
+const TYPE_PAIR = 'pair';
+const TYPE_INDIVIDUAL = 'individual';
+const GROUP_LABEL = 'группы';
+const PAIR_LABEL = 'пары';
+const INDIVIDUAL_LABEL = 'индивидуального формата';
 
-const toggleButtons = document.querySelectorAll('.toggle-btn');
-const groupPlans = document.getElementById('groupPlans');
-const pairPlans = document.getElementById('pairPlans');
-const individualPlans = document.getElementById('individualPlans');
+const pricesData = {
+    silence: {
+        group: { single: 2500, cycle4: 9000, cycle8: 16000 },
+        pair: { single: 3500, cycle4: 12600, cycle8: 22400 },
+        individual: { single: 5000, cycle4: 18000, cycle8: 32000 },
+    },
+    touch: {
+        group: { single: 3500, cycle4: 12600, cycle8: 22400 },
+        pair: { single: 7500, cycle4: 27000, cycle8: 48000 },
+        individual: { single: 5500, cycle4: 19800, cycle8: 35200 },
+    },
+    ground: {
+        group: { single: 3200, cycle4: 11520, cycle8: 20480 },
+        pair: { single: 7000, cycle4: 25200, cycle8: 44800 },
+        individual: { single: 5000, cycle4: 18000, cycle8: 32000 },
+    },
+    body: {
+        group: { single: 3800, cycle4: 13680, cycle8: 24320 },
+        pair: { single: 8500, cycle4: 30600, cycle8: 54400 },
+        individual: { single: 7000, cycle4: 25200, cycle8: 44800 },
+    },
+    heat: {
+        group: { single: 5500, cycle4: 19800, cycle8: 35200 },
+        pair: { single: 12000, cycle4: 43200, cycle8: 76800 },
+        individual: { single: 10000, cycle4: 36000, cycle8: 64000 },
+    },
+    deep: {
+        group: null,
+        pair: { single: 9000, cycle4: 32400, cycle8: 57600 },
+        individual: { single: 7500, cycle4: 27000, cycle8: 48000 },
+    },
+};
+
 const faqItems = document.querySelectorAll('.faq-item');
 const ctaButtons = document.querySelectorAll(CTA_SELECTOR);
 const selfCheckCarousel = document.querySelector(CAROUSEL_SELECTOR);
+const participantTypeButtons = document.querySelectorAll('#participantTypeToggle .toggle-btn');
+const formatCards = document.querySelectorAll('.format-card');
+const chooseButtons = document.querySelectorAll('.choose-format');
 
-function hideAllPlans() {
-    groupPlans.style.display = DISPLAY_NONE;
-    pairPlans.style.display = DISPLAY_NONE;
-    individualPlans.style.display = DISPLAY_NONE;
-}
-
-function showPricing(plan) {
-    hideAllPlans();
-
-    if (plan === PLAN_GROUP) {
-        groupPlans.style.display = DISPLAY_FLEX;
-    }
-
-    if (plan === PLAN_PAIR) {
-        pairPlans.style.display = DISPLAY_FLEX;
-    }
-
-    if (plan === PLAN_INDIVIDUAL) {
-        individualPlans.style.display = DISPLAY_FLEX;
-    }
-}
-
-function bindPricingToggle() {
-    toggleButtons.forEach((button) => {
-        button.addEventListener('click', () => {
-            toggleButtons.forEach((item) => item.classList.remove(ACTIVE_CLASS));
-            button.classList.add(ACTIVE_CLASS);
-            showPricing(button.getAttribute('data-plan'));
-        });
-    });
-}
+let currentParticipantType = TYPE_GROUP;
 
 function closeOtherFaqItems(currentItem) {
     faqItems.forEach((item) => {
@@ -241,7 +244,133 @@ function bindSelfCheckCarousel() {
     resetAutoplay();
 }
 
-bindPricingToggle();
+function formatPrice(price) {
+    if (price === null || price === undefined) {
+        return '—';
+    }
+
+    return `${price.toLocaleString()} ₽`;
+}
+
+function formatSavings(single, cycle4, cycle8) {
+    let savings4 = '';
+    let savings8 = '';
+
+    if (single && cycle4) {
+        const save4 = single * 4 - cycle4;
+        savings4 = `<span class="savings">(- ${save4.toLocaleString()} ₽)</span>`;
+    }
+
+    if (single && cycle8) {
+        const save8 = single * 8 - cycle8;
+        savings8 = `<span class="savings">(- ${save8.toLocaleString()} ₽)</span>`;
+    }
+
+    return { savings4, savings8 };
+}
+
+function getParticipantLabel(type) {
+    if (type === TYPE_GROUP) {
+        return GROUP_LABEL;
+    }
+
+    if (type === TYPE_PAIR) {
+        return PAIR_LABEL;
+    }
+
+    return INDIVIDUAL_LABEL;
+}
+
+function updateAllPrices() {
+    formatCards.forEach((card) => {
+        const format = card.getAttribute('data-format');
+        const prices = pricesData[format];
+
+        if (!prices) {
+            return;
+        }
+
+        const typePrices = prices[currentParticipantType];
+        const pricingBlock = card.querySelector('.pricing-block');
+
+        if (!pricingBlock) {
+            return;
+        }
+
+        const isAvailable = card.getAttribute(`data-available-${currentParticipantType}`) === 'true';
+
+        if (!isAvailable || !typePrices) {
+            card.classList.add('disabled-card');
+            pricingBlock.innerHTML = `<div class="not-available">❌ Недоступно для ${getParticipantLabel(currentParticipantType)}</div>`;
+            return;
+        }
+
+        card.classList.remove('disabled-card');
+
+        const { single, cycle4, cycle8 } = typePrices;
+        const { savings4, savings8 } = formatSavings(single, cycle4, cycle8);
+
+        pricingBlock.innerHTML = `
+            <div class="pricing-note">цена указана за человека</div>
+            <div class="pricing-row">
+                <span class="pricing-label">Разово:</span>
+                <span class="pricing-value-wrap">
+                    <span class="pricing-value">${formatPrice(single)}</span>
+                </span>
+            </div>
+            <div class="pricing-row">
+                <span class="pricing-label">Цикл 4 встречи:</span>
+                <span class="pricing-value-wrap">
+                    <span class="pricing-value">${formatPrice(cycle4)}</span>
+                    ${savings4}
+                </span>
+            </div>
+            <div class="pricing-row">
+                <span class="pricing-label">Абонемент 8 встреч:</span>
+                <span class="pricing-value-wrap">
+                    <span class="pricing-value">${formatPrice(cycle8)}</span>
+                    ${savings8}
+                </span>
+            </div>
+        `;
+    });
+}
+
+function bindParticipantTypeToggle() {
+    participantTypeButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            participantTypeButtons.forEach((item) => item.classList.remove(ACTIVE_CLASS));
+            button.classList.add(ACTIVE_CLASS);
+            currentParticipantType = button.getAttribute('data-type') || TYPE_GROUP;
+            updateAllPrices();
+        });
+    });
+}
+
+function bindFormatChooseButtons() {
+    chooseButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const card = button.closest('.format-card');
+
+            if (!card) {
+                return;
+            }
+
+            if (card.classList.contains('disabled-card')) {
+                alert('Этот формат недоступен для выбранного типа участия. Пожалуйста, выберите другой формат или измените тип.');
+                return;
+            }
+
+            const formatName = card.querySelector('h3')?.innerText || 'формат';
+            const typeText = currentParticipantType === TYPE_GROUP ? 'группу' : currentParticipantType === TYPE_PAIR ? 'пару' : 'индивидуальный сеанс';
+            alert(`✨ Спасибо за выбор! Вы выбрали "${formatName}" на ${typeText}. Напишите нам в Telegram @soma_space для записи и уточнения дат. ✨`);
+        });
+    });
+}
+
 bindFaqAccordion();
 bindCtaButtons();
 bindSelfCheckCarousel();
+bindParticipantTypeToggle();
+bindFormatChooseButtons();
+updateAllPrices();

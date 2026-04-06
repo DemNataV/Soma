@@ -224,9 +224,9 @@
             </div>
             <div class="step">
                 <div class="step-number">3</div>
-                <div class="step-duration">70 мин.</div>
-                <div class="step-title">ИССЛЕДОВАНИЕ ЗАЖИМОВ</div>
-                <div class="step-text">Самомассаж, парное сканирование, мягкие растяжки. Не массаж — диалог с телом.</div>
+                <div class="step-duration">1 час.</div>
+                <div class="step-title">Массаж</div>
+                <div class="step-text">Парный или индивидуальный массаж, мягкие растяжки. Определяем зажимы. Учимся вести диалог с телом.</div>
             </div>
             <div class="step">
                 <div class="step-number">4</div>
@@ -277,33 +277,85 @@
         </div>
     </section>
 
-    <!-- ЦЕНЫ И СКИДКИ -->
+    <!-- ФОРМАТЫ СЕАНСОВ -->
     <section id="pricing">
-        <h2 class="text-center">Выберите формат с выгодой</h2>
-        <div class="pricing-toggle" id="pricingToggleGroup">
-            <button class="toggle-btn active" data-plan="group">Групповые</button>
-            <button class="toggle-btn" data-plan="pair">Парные</button>
-            <button class="toggle-btn" data-plan="individual">Индивидуальные</button>
+        <h2>Выберите свой формат</h2>
+        <div class="section-subhead">Каждый сеанс начинается с чайного круга. Дальше — по вашему выбору</div>
+
+        <div class="toggle-group" id="participantTypeToggle">
+            <button class="toggle-btn active" data-type="group">👥 Группа (до 6 чел)</button>
+            <button class="toggle-btn" data-type="pair">💑 Пара (2 чел)</button>
+            <button class="toggle-btn" data-type="individual">🧘 Индивидуально</button>
         </div>
 
-        <div id="groupPlans" class="pricing-grid">
-            <div class="pricing-card"><div class="savings-badge">🔥 Скидка 33% для новых</div><div class="plan-name">Пробное</div><div class="old-price">7 500 ₽</div><div class="price-value">5 000 ₽</div><div class="savings-amount">Экономия 2 500 ₽</div><ul class="card-features"><li>1 раз для новичков</li><li>3 часа, группа до 6 чел</li><li>Чай, одежда, помещение</li></ul><a href="#" class="btn btn-outline pricing-cta">Записаться</a><div class="price-sub">познакомиться с методом</div></div>
-            <div class="pricing-card highlight"><div class="savings-badge">⭐ Самая популярная</div><div class="plan-name">Разово</div><div class="price-value">7 500 ₽</div><div class="savings-amount">Экономия 25 000 ₽ против рынка</div><ul class="card-features"><li>3 часа полного ритуала</li><li>2 ведущих</li><li>Чайная церемония</li></ul><a href="#" class="btn btn-outline pricing-cta">Выбрать</a><div class="price-sub">честная цена за комплекс</div></div>
-            <div class="pricing-card"><div class="savings-badge">📉 Экономия 10%</div><div class="plan-name">Цикл 4 встреч</div><div class="old-price">30 000 ₽</div><div class="price-value">27 000 ₽</div><div class="savings-amount">Экономия 3 000 ₽</div><ul class="card-features"><li>4 сессии по 3 ч</li><li>Навык закрепляется</li><li>Поддержка группы</li></ul><a href="#" class="btn btn-outline pricing-cta">Взять цикл</a><div class="price-sub">рекомендуемый формат</div></div>
-            <div class="pricing-card"><div class="savings-badge">🏆 Лучшая цена</div><div class="plan-name">Абонемент 8</div><div class="old-price">60 000 ₽</div><div class="price-value">48 000 ₽</div><div class="savings-amount">Экономия 12 000 ₽ (20%)</div><ul class="card-features"><li>8 сессий</li><li>Стабильный контакт с телом</li><li>Подарок: чайная пара</li></ul><a href="#" class="btn btn-outline pricing-cta">Купить абонемент</a><div class="price-sub">для тех, кто хочет глубже</div></div>
+        <div class="formats-grid" id="formatsGrid">
+            <div class="format-card highlight" data-format="silence" data-available-group="true" data-available-pair="true" data-available-individual="true">
+                <div class="format-badge">🤫 Максимум тишины</div>
+                <h3>Soma Silence</h3>
+                <div class="duration">2,5 часа</div>
+                <div class="includes">🎧 Чайный круг + 🫂 Мягкое телесное сканирование (сидя, через одежду) + 🍵 Долгая чайная церемония (1,5 часа)</div>
+                <div class="description">Самый редкий подарок сегодня — ничего не делать. Только чай, тишина, лёгкое сканирование тела и созерцание. Почти без прикосновений.</div>
+                <div class="pricing-block" id="pricing-silence"></div>
+                <button class="btn-small choose-format" type="button">Выбрать</button>
+            </div>
+
+            <div class="format-card" data-format="touch" data-available-group="true" data-available-pair="true" data-available-individual="true">
+                <div class="format-badge">⭐ Без чужих рук</div>
+                <h3>Soma Touch</h3>
+                <div class="duration">3,5 часа</div>
+                <div class="includes">🔥 Сауна + 🙌 Самомассаж (с мячиками и техниками) + 🍵 Чайная церемония</div>
+                <div class="description">Никто вас не трогает. Только вы и ваше тело. Сауна, самомассаж и долгий чай.</div>
+                <div class="pricing-block" id="pricing-touch"></div>
+                <button class="btn-small choose-format" type="button">Выбрать</button>
+            </div>
+
+            <div class="format-card" data-format="ground" data-available-group="true" data-available-pair="true" data-available-individual="true">
+                <div class="format-badge">🌱 Заземление</div>
+                <h3>Soma Ground</h3>
+                <div class="duration">3 часа</div>
+                <div class="includes">🪨 Мешочки/камни (для стоп) + 🙌 Самомассаж + 🍵 Чайная церемония</div>
+                <div class="description">Без сауны. Опора через стопы, камни и самомассаж. Мягкое возвращение к себе.</div>
+                <div class="pricing-block" id="pricing-ground"></div>
+                <button class="btn-small choose-format" type="button">Выбрать</button>
+            </div>
+
+            <div class="format-card" data-format="body" data-available-group="true" data-available-pair="true" data-available-individual="true">
+                <div class="format-badge">🔥 Разогрев + партнёр</div>
+                <h3>Soma Body</h3>
+                <div class="duration">3,5 часа</div>
+                <div class="includes">🔥 Сауна + 🤝 Парный массаж / индивидуальный массаж + 🍵 Чайная церемония</div>
+                <div class="description">Разогреть тело в сауне. В паре — довериться партнёру в парном массаже, в группе — разбиться на пары, индивидуально — получить персональную телесную работу. Завершить чаем.</div>
+                <div class="pricing-block" id="pricing-body"></div>
+                <button class="btn-small choose-format" type="button">Выбрать</button>
+            </div>
+
+            <div class="format-card" data-format="heat" data-available-group="true" data-available-pair="true" data-available-individual="true">
+                <div class="format-badge">🌋 Полный ритуал</div>
+                <h3>Soma Heat</h3>
+                <div class="duration">4 часа</div>
+                <div class="includes">🪨 Мешочки/камни + 🔥 Сауна + 💆 Массаж (от ведущего) + 🍵 Чайная церемония</div>
+                <div class="description">Максимум телесного. Горячие камни, глубокая сауна, профессиональный массаж и чайная церемония.</div>
+                <div class="pricing-block" id="pricing-heat"></div>
+                <button class="btn-small choose-format" type="button">Выбрать</button>
+            </div>
+
+            <div class="format-card" data-format="deep" data-available-group="false" data-available-pair="true" data-available-individual="true">
+                <div class="format-badge">🎯 Глубокая работа</div>
+                <h3>Soma Deep</h3>
+                <div class="duration">2,5 часа</div>
+                <div class="includes">🍵 Чайный круг + 💆 Индивидуальный массаж (от ведущего) + 🍵 Чайная церемония</div>
+                <div class="description">Внимание только вам. Массаж от ведущего. Чай в тишине. Для тех, кому нужен личный контакт. Только пара или индивидуально.</div>
+                <div class="pricing-block" id="pricing-deep"></div>
+                <button class="btn-small choose-format" type="button">Выбрать</button>
+            </div>
         </div>
 
-        <div id="pairPlans" class="pricing-grid pricing-grid-hidden">
-            <div class="pricing-card"><div class="plan-name">Пара (короткая)</div><div class="price-value">11 000 ₽</div><div class="price-period">за двоих / 2 ч</div><ul class="card-features"><li>5 500 ₽ с человека</li><li>Тепло + диагностика</li><li>Без чайной церемонии</li></ul><a href="#" class="btn btn-outline pricing-cta">Записаться</a><div class="price-sub">знакомство вдвоём</div></div>
-            <div class="pricing-card highlight"><div class="plan-name">Пара (полный)</div><div class="price-value">14 000 ₽</div><div class="price-period">за двоих / 3 ч</div><ul class="card-features"><li>7 000 ₽ с человека</li><li>Полная программа</li><li>Чайная церемония</li></ul><a href="#" class="btn btn-outline pricing-cta">Выбрать пару</a><div class="price-sub">для пар, друзей, коллег</div></div>
+        <div class="formats-fine-print">
+            * Все форматы включают выдачу хлопковой одежды, чай высшего качества и работу ведущего.<br>
+            ** Цикл 4 встреч и абонемент 8 встреч дают экономию от 10% до 20% по сравнению с разовыми сеансами.<br>
+            *** Soma Deep доступен только для пар и индивидуальных сеансов (в группе не проводится).<br>
+            **** В групповом формате Soma Body участники разбиваются на пары для парного массажа.
         </div>
-
-        <div id="individualPlans" class="pricing-grid pricing-grid-hidden">
-            <div class="pricing-card"><div class="plan-name">Короткий</div><div class="price-value">8 500 ₽</div><div class="price-period">1,5 часа</div><ul class="card-features"><li>Массаж + диагностика</li><li>Фокус на проблемной зоне</li></ul><a href="#" class="btn btn-outline pricing-cta">Записаться</a></div>
-            <div class="pricing-card"><div class="plan-name">Полный ритуал</div><div class="price-value">13 000 ₽</div><div class="price-period">2,5 часа</div><ul class="card-features"><li>Тепло + тело + чай</li><li>Индивидуальное внимание</li></ul><a href="#" class="btn btn-outline pricing-cta">Выбрать</a></div>
-            <div class="pricing-card"><div class="savings-badge">📉 Экономия 15%</div><div class="plan-name">Цикл 4 индивид.</div><div class="old-price">52 000 ₽</div><div class="price-value">45 000 ₽</div><ul class="card-features"><li>4 × 2,5 ч</li><li>Персональный протокол</li></ul><a href="#" class="btn btn-outline pricing-cta">Забронировать</a></div>
-        </div>
-        <p class="text-center fine-print mt-2">* все цены с учётом выдачи одежды, чая, работы ведущих. Пробное занятие — только один раз.</p>
     </section>
 
     <!-- КЛУБНАЯ КАРТА -->
