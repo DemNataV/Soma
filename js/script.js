@@ -43,17 +43,17 @@ const pricesData = {
     },
     together: {
         group: { single: 3500, cycle4: null, cycle8: null },
-        pair: { single: 6000, cycle4: null, cycle8: null },
+        pair: { single: 5000, cycle4: null, cycle8: null },
         individual: null,
     },
     'warm-group': {
-        group: { single: 5500, cycle4: null, cycle8: null },
-        pair: { single: 3500, cycle4: null, cycle8: null },
+        group: { single: 4000, cycle4: null, cycle8: null },
+        pair: { single: 5500, cycle4: null, cycle8: null },
         individual: null,
     },
     'sauna-group': {
         group: { single: 6500, cycle4: null, cycle8: null },
-        pair: { single: 4000, cycle4: null, cycle8: null },
+        pair: { single: 7000, cycle4: null, cycle8: null },
         individual: null,
     },
     'sauna-deep': {
